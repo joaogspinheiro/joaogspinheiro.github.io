@@ -102,6 +102,44 @@
   .c-li svg{width:22px;height:22px;fill:currentColor;flex:none}
   .c-li a{margin:0;font-weight:400;font-size:.95rem}
 
+
+  /* ---------- Painel Currículo ---------- */
+  .cv-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .cv-overlay.open{opacity:1;visibility:visible}
+  .cv-panel{position:absolute;inset:0 auto 0 0;width:min(1000px,100%);background:var(--teal-dark);color:var(--white);overflow-y:auto;transform:translateX(-100%);transition:transform .35s ease;padding:56px 7% 72px}
+  .cv-overlay.open .cv-panel{transform:none}
+  .cv-close{position:absolute;top:44px;right:7%;width:34px;height:34px;background:none;border:0;color:var(--white);cursor:pointer}
+  .cv-close svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.5}
+  .cv-panel h2{color:var(--yellow);font-size:clamp(2rem,4vw,2.6rem);font-weight:700;margin-bottom:40px}
+  .cv-panel h3{color:var(--yellow);font-weight:400;font-size:1.45rem;margin-bottom:18px}
+  .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 9%}
+  .cv-top{padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.7);margin-bottom:40px}
+  .cv-small{font-size:.9rem;line-height:1.9}
+  .cv-loc{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:1.1rem;line-height:1.6}
+  .cv-loc svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;margin-top:2px}
+  .cv-links{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:24px}
+  .cv-badges{display:flex;align-items:center;gap:34px}
+  .imdb{display:inline-block;border:2px solid var(--white);color:var(--white);font:900 .95rem/1 Roboto,Arial,sans-serif;padding:4px 8px;text-decoration:none;letter-spacing:-.02em}
+  .in-circle{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--white);color:var(--teal-dark);align-items:center;justify-content:center}
+  .in-circle svg{width:16px;height:16px;fill:currentColor}
+  .cv-file{display:inline-flex;align-items:center;gap:10px;font-size:1rem;text-underline-offset:4px}
+  .cv-file svg{width:18px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .cv-btn{display:inline-block;border:1px solid var(--white);padding:7px 32px;font-size:.85rem;text-decoration:none;margin-top:6px;transition:background .2s,color .2s}
+  .cv-btn:hover{background:var(--white);color:var(--teal-dark)}
+  .cv-item{margin-bottom:26px}
+  .cv-item h4{font-size:1.12rem;font-weight:700;line-height:1.5;margin-bottom:4px}
+  .cv-item p{font-size:.86rem;line-height:1.7}
+  .cv-more{display:inline-block;font-size:.8rem;font-weight:700;margin:4px 0 44px 36px;text-decoration:none}
+  .cv-more:hover{text-decoration:underline}
+  .cv-list{list-style:none;font-size:.88rem;line-height:1.95;margin-bottom:44px}
+  body.no-scroll{overflow:hidden}
+  @media (max-width:700px){
+    .cv-grid{grid-template-columns:1fr}
+    .cv-panel{padding:44px 24px 60px}
+    .cv-close{top:36px;right:20px}
+    .cv-more{margin-left:0}
+  }
+
   footer{text-align:center;font-size:.75rem;padding:22px;color:#444}
 
   /* ---------- Responsive ---------- */
@@ -137,6 +175,9 @@
   <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="M3 5.5l9 7 9-7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 20 24"><path d="M3 1.5h9l5.5 5.5v15.5H3z"/><path d="M12 1.5V7h5.5M6.5 12h7M6.5 15.5h7M6.5 19h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M3 3l18 18M21 3L3 21"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol>
 </svg>
 
@@ -147,7 +188,7 @@
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <ul class="menu" id="menu">
-      <li><a class="cv-link" href="https://drive.google.com/file/d/1AVqi4m-Dnb2N1RbbcuPrsvN8zsiuBk-1/view" target="_blank" rel="noopener" data-i18n="nav.cv">Currículo</a></li>
+      <li><a href="#curriculo" class="open-cv" data-i18n="nav.cv" aria-haspopup="dialog">Currículo</a></li>
       <li><a href="#sobre" data-i18n="nav.about">Sobre mim</a></li>
       <li><a href="#portfolio" data-i18n="nav.portfolio">Portfólio</a></li>
       <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
@@ -222,6 +263,13 @@
     </div>
   </section>
 </main>
+
+<div class="cv-overlay" id="curriculo" aria-hidden="true">
+  <div class="cv-panel" role="dialog" aria-modal="true" aria-labelledby="cv-title" tabindex="-1">
+    <button class="cv-close" type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+    <div id="cv-content"></div>
+  </div>
+</div>
 
 <footer>© <span id="year">2026</span> <span data-i18n="footer">por João Gabriel Pinheiro.</span></footer>
 
@@ -312,9 +360,137 @@
     document.querySelectorAll(".cv-link").forEach(a => a.href = i18n[l].cv);
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
     if (player.querySelector(".poster")) showPoster();
+    if (cvOverlay.classList.contains("open")) renderCV();
     try { localStorage.setItem("lang", l); } catch (e) {}
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+
+  // ---------- Currículo (painel) ----------
+  const cv = {
+    pt: {
+      title: "Currículo", personal: "Informações Pessoais",
+      info: ["Idade: 27 anos", "Nacionalidades: Portuguesa e Brasileira"],
+      place: "Oliveira de Azeméis,<br>Aveiro - Portugal",
+      access: "Acessar Currículo", contact: "Contato",
+      expTitle: "Experiência Profissional",
+      exp: [
+        ["Coordenador de Marketing e CRM", "SHC 360", "Outubro / 2025 - Atualmente"],
+        ["Designer de Conteúdo Digital", "Sonae MC", "Junho / 2024 - Setembro / 2024", "(Estágio de Verão)"],
+        ["Designer de Conteúdo e Experiência do Usuário", "Itaú Unibanco", "Outubro / 2021 - Agosto / 2023"],
+        ["Estagiário de Conteúdo e Curadoria", "Itaú Unibanco", "Março / 2020 - Setembro / 2021"]
+      ],
+      more: "Veja Mais Experiências", moreUrl: "https://drive.google.com/file/d/1hKIQxspJdsJwwBZ6NFXGo2H1QMaDx_nf/view",
+      skillsTitle: "Principais Competências",
+      skills: ["Marketing e Publicidade", "Produção Audiovisual", "Edição de Vídeos e Imagens", "UX Writing e Copywriting", "Gestão de Mídias Sociais", "Optimização de SEO", "Criação e Gestão de Landing Pages", "Design Gráfico"],
+      eduTitle: "Formação Acadêmica",
+      edu: [
+        ["Ciências da Comunicação - Mídia e Jornalismo", "Universidade do Porto (Portugal)", "Mestrado - Concluído em 2025"],
+        ["Comunicação Social - Rádio e TV", "Centro Universitário Belas Artes de São Paulo (Brasil)", "Bacharelado - Concluído em 2021"],
+        ["English Fluency & Business English", "New England School of English (EUA)", "Curso de Idiomas - Concluído em 2018"]
+      ],
+      softTitle: "Softwares",
+      soft: ["Adobe Creative Cloud<br>(Photoshop, Illustrator, PremierePro, Audition, After Effects)", "Microsoft Office", "HubSpot", "Celtx", "ProTools"],
+      langTitle: "Idiomas",
+      langs: ["Português Nativo", "Inglês Fluente", "Espanhol Básico"],
+      close: "Fechar"
+    },
+    en: {
+      title: "Curriculum", personal: "Personal Information",
+      info: ["Age: 27 years old", "Nationalities: Portuguese and Brazilian"],
+      place: "Oliveira de Azeméis,<br>Aveiro - Portugal",
+      access: "Access CV", contact: "Contact",
+      expTitle: "Professional Experience",
+      exp: [
+        ["Marketing and CRM Coordinator", "SHC 360", "October / 2025 - Currently"],
+        ["Digital Content Designer", "Sonae MC", "June / 2024 - September / 2024", "(Summer Internship)"],
+        ["Content and User Experience Designer", "Itaú Unibanco", "October / 2021 - August / 2023"],
+        ["Content Design Intern", "Itaú Unibanco", "March / 2020 - September / 2021"]
+      ],
+      more: "View All My Professional Experiences", moreUrl: "https://drive.google.com/file/d/1VOh2f1DNbR-t_g96n7ZGNpRvrI5rxvMu/view",
+      skillsTitle: "Main Skills",
+      skills: ["Marketing and Advertising", "Multimedia Production", "Video and Image Editing", "UX Writing and Copywriting", "Social Media Management", "SEO Optimization", "Creation and Management of Landing Pages", "Graphic Design"],
+      eduTitle: "Education",
+      edu: [
+        ["Communication Sciences - Media and Journalism", "University of Porto - Portugal", "Master's Degree - Graduated in 2025"],
+        ["Social Communication - Radio and TV", "Belas Artes University Centre of São Paulo - Brazil", "Bachelor's Degree - Graduated in 2021"],
+        ["English Fluency & Business English", "New England School of English - United States of America", "Language Course - Graduated in 2018"]
+      ],
+      softTitle: "Softwares",
+      soft: ["Adobe Creative Cloud<br>(Photoshop, Illustrator, PremierePro, Audition, After Effects)", "Microsoft Office", "HubSpot", "Celtx", "ProTools"],
+      langTitle: "Languages",
+      langs: ["English - Fluent", "Portuguese - Native", "Spanish - Basic"],
+      close: "Close"
+    }
+  };
+
+  const cvOverlay = document.getElementById("curriculo");
+  const cvPanel = cvOverlay.querySelector(".cv-panel");
+  const item = a => `<div class="cv-item"><h4>${a[0]}</h4>${a.slice(1).map(x => `<p>${x}</p>`).join("")}</div>`;
+  const list = a => `<ul class="cv-list">${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+
+  function renderCV(){
+    const c = cv[lang];
+    cvOverlay.querySelector(".cv-close").setAttribute("aria-label", c.close);
+    document.getElementById("cv-content").innerHTML = `
+      <h2 id="cv-title">${c.title}</h2>
+      <div class="cv-grid cv-top">
+        <div>
+          <h3>${c.personal}</h3>
+          <div class="cv-small">${c.info.map(x => `<div>${x}</div>`).join("")}</div>
+          <div class="cv-loc"><svg><use href="#i-pin"/></svg><span>${c.place}</span></div>
+        </div>
+        <div class="cv-links">
+          <div class="cv-badges">
+            <a class="imdb" href="https://m.imdb.com/name/nm14505503/" target="_blank" rel="noopener" aria-label="IMDb">IMDb</a>
+            <a class="in-circle" href="https://www.linkedin.com/in/joaogspinheiro" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+          </div>
+          <a class="cv-file" href="${i18n[lang].cv}" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>${c.access}</a>
+          <a class="cv-btn" href="#contacto" data-close>${c.contact}</a>
+        </div>
+      </div>
+      <div class="cv-grid">
+        <div>
+          <h3>${c.expTitle}</h3>
+          ${c.exp.map(item).join("")}
+          <a class="cv-more" href="${c.moreUrl}" target="_blank" rel="noopener">${c.more}</a>
+          <h3>${c.skillsTitle}</h3>
+          ${list(c.skills)}
+        </div>
+        <div>
+          <h3>${c.eduTitle}</h3>
+          ${c.edu.map(item).join("")}
+          <h3 style="margin-top:44px">${c.softTitle}</h3>
+          ${list(c.soft)}
+          <h3>${c.langTitle}</h3>
+          ${list(c.langs)}
+        </div>
+      </div>`;
+  }
+
+  let lastFocus = null;
+  function openCV(){
+    renderCV();
+    lastFocus = document.activeElement;
+    cvOverlay.classList.add("open");
+    cvOverlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    cvPanel.scrollTop = 0;
+    setTimeout(() => cvPanel.focus(), 50);
+  }
+  function closeCV(){
+    cvOverlay.classList.remove("open");
+    cvOverlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    if (location.hash === "#curriculo") history.replaceState(null, "", location.pathname);
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll(".open-cv").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openCV(); }));
+  cvOverlay.addEventListener("click", e => {
+    if (e.target === cvOverlay || e.target.closest(".cv-close")) closeCV();
+    else if (e.target.closest("[data-close]")) { closeCV(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && cvOverlay.classList.contains("open")) closeCV(); });
 
   // ---------- Menu e cabeçalho ----------
   const header = document.getElementById("top");
@@ -329,6 +505,7 @@
   showPoster();
   let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
   if (saved === "en") setLang("en");
+  if (location.hash === "#curriculo") openCV();
 </script>
 </body>
 </html>
