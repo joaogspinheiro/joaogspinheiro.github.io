@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio | João Pinheiro</title>
+<meta name="description" content="João Pinheiro — Produtor Audiovisual, Publicitário e Content Designer.">
+<meta property="og:title" content="Portfólio | João Pinheiro">
+<meta property="og:description" content="Produtor Audiovisual / Publicitário / Content Designer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#015761;
+    --teal-dark:#044047;
+    --teal-deep:#002c31;
+    --yellow:#F7DC4F;
+    --grey:#F1F0F0;
+    --ink:#20303C;
+    --white:#fff;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Nunito Sans",Avenir,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:Roboto,Arial,sans-serif}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  header.scrolled{background:var(--teal-dark);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .nav{max-width:var(--max);margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{font-family:Roboto,sans-serif;font-weight:400;font-size:1.35rem;color:var(--yellow);text-decoration:none;white-space:nowrap}
+  .menu{display:flex;align-items:center;gap:28px;list-style:none}
+  .menu a{color:var(--white);text-decoration:none;font-size:.92rem;letter-spacing:.02em;position:relative}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--yellow);transition:width .25s}
+  .menu a:hover::after,.menu a:focus-visible::after{width:100%}
+  .lang{display:flex;border-radius:2px;overflow:hidden;background:var(--teal-deep)}
+  .lang button{border:0;background:transparent;color:#cfe3e5;font:600 .78rem "Nunito Sans",sans-serif;padding:7px 12px;cursor:pointer;letter-spacing:.06em}
+  .lang button[aria-pressed="true"]{background:var(--white);color:var(--teal-dark)}
+  .burger{display:none;background:none;border:0;color:var(--white);cursor:pointer;padding:4px}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;background:var(--teal-dark)}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:120px 6vw 80px max(32px,calc((100vw - var(--max))/2 + 32px))}
+  .hello{font-family:Roboto,sans-serif;font-weight:400;color:var(--yellow);font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1}
+  .hero h1{color:var(--white);font-weight:900;font-size:clamp(3.4rem,8vw,7.2rem);line-height:.98;margin:.15em 0 .35em}
+  .roles{color:var(--white);font-size:clamp(.95rem,1.3vw,1.15rem);letter-spacing:.02em}
+  .hero-img{position:relative;overflow:hidden;background:#111}
+  .hero-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+
+  /* ---------- Social bar ---------- */
+  .social-bar{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;background:var(--yellow);display:flex;flex-direction:column;gap:12px;padding:12px 9px;border-radius:4px 0 0 4px}
+  .social-bar a{display:block;width:18px;height:18px;color:#111}
+  .social-bar svg{width:100%;height:100%;fill:currentColor}
+
+  /* ---------- Sections ---------- */
+  section{scroll-margin-top:70px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .about{background:var(--grey);padding:96px 0 84px;text-align:center}
+  .section-title{color:var(--teal);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.1;margin-bottom:28px}
+  .about p{max-width:820px;margin:0 auto;font-size:1.05rem;color:#2e2e2e}
+  .about strong{color:var(--teal);font-weight:700}
+  .btn{display:inline-block;margin-top:34px;background:var(--yellow);color:var(--teal-dark);text-decoration:none;font-size:.95rem;padding:12px 30px;border-radius:2px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+  .about .in-icon{display:inline-block;margin-top:26px;width:34px;height:34px;color:#0A66C2}
+  .about .in-icon svg{width:100%;height:100%;fill:currentColor}
+
+  /* ---------- Portfolio ---------- */
+  .portfolio{padding:96px 0 104px;text-align:center}
+  .player{position:relative;aspect-ratio:16/9;background:#000;margin-top:12px;overflow:hidden}
+  .player iframe,.player .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .poster{background:#000 center/cover no-repeat;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--white)}
+  .poster::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .poster>*{position:relative}
+  .poster h3{font-weight:300;font-size:clamp(1.6rem,3.6vw,2.8rem)}
+  .play-btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--white);font-size:.85rem;padding:9px 18px;border:0;cursor:pointer}
+  .play-btn svg{width:12px;height:12px;fill:currentColor}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px;text-align:left}
+  .card{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  .thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:.72rem;padding:1px 6px;border-radius:2px}
+  .card:hover .thumb img,.card:focus-visible .thumb img{transform:scale(1.05)}
+  .card.active .thumb{outline:3px solid var(--yellow);outline-offset:-3px}
+  .card span.t{display:block;margin-top:8px;font-size:.88rem}
+  .channel{display:inline-block;margin-top:34px;color:var(--teal);font-size:.92rem}
+
+  /* ---------- Contact ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;background:var(--teal-dark);min-height:640px}
+  .contact-img img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+  .contact-info{display:flex;flex-direction:column;justify-content:center;padding:80px 6vw;color:var(--white)}
+  .contact-info h2{color:var(--yellow);font-weight:700;font-size:clamp(2.6rem,5vw,4rem);line-height:1;margin-bottom:40px}
+  .c-item{margin-bottom:28px}
+  .c-label{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-family:Roboto,sans-serif}
+  .c-label svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .c-item a{display:inline-block;margin:10px 0 0 32px;font-size:1.1rem;font-weight:600;text-underline-offset:4px}
+  .c-li{display:flex;align-items:center;gap:12px}
+  .c-li svg{width:22px;height:22px;fill:currentColor;flex:none}
+  .c-li a{margin:0;font-weight:400;font-size:.95rem}
+
+  footer{text-align:center;font-size:.75rem;padding:22px;color:#444}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .burger{display:block}
+    .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:18px;background:var(--teal-dark);padding:20px 32px 26px;display:none}
+    .menu.open{display:flex}
+    header{background:var(--teal-dark)}
+    .hero,.contact{grid-template-columns:1fr}
+    .hero{min-height:auto}
+    .hero-text{padding:130px 32px 60px}
+    .hero-img{height:56vw;min-height:260px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .contact-img{height:110vw;max-height:620px}
+    .contact-info{padding:60px 32px}
+  }
+  @media (max-width:520px){
+    .grid{gap:16px}
+    .card span.t{font-size:.8rem}
+    .nav{padding:14px 20px}
+    .wrap{padding:0 20px}
+    .hero-text{padding:120px 20px 50px}
+    .contact-info{padding:50px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SVG icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="M3 5.5l9 7 9-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol>
+</svg>
+
+<header id="top">
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio">João Pinheiro</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a class="cv-link" href="https://drive.google.com/file/d/1AVqi4m-Dnb2N1RbbcuPrsvN8zsiuBk-1/view" target="_blank" rel="noopener" data-i18n="nav.cv">Currículo</a></li>
+      <li><a href="#sobre" data-i18n="nav.about">Sobre mim</a></li>
+      <li><a href="#portfolio" data-i18n="nav.portfolio">Portfólio</a></li>
+      <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+      <li>
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="social-bar">
+  <a href="https://www.linkedin.com/in/joaogspinheiro/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+  <a href="https://www.youtube.com/@joaogspinheiro" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+</div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <p class="hello" data-i18n="hero.hello">Olá, Sou</p>
+      <h1>João<br>Pinheiro</h1>
+      <p class="roles" data-i18n="hero.roles">Produtor Audiovisual / Publicitário / Content Designer</p>
+    </div>
+    <div class="hero-img">
+      <img src="img/hero.jpg" alt="Equipa de filmagem num estúdio, a preto e branco">
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="about.title">Sobre Mim</h2>
+      <p data-i18n-html="about.text"><strong>Profissional de comunicação e multimédia</strong> com experiência em diversos campos da área, desde a <strong>produção de conteúdo</strong> (audiovisual, fotográfico, design gráfico e sonoro) até a <strong>redação</strong>, com desenvolvimento de textos focados na <strong>experiência do usuário</strong>, <strong>optimização SEO</strong> e <strong>curadoria de chatbots</strong>.</p>
+      <a class="btn cv-link" href="https://drive.google.com/file/d/1AVqi4m-Dnb2N1RbbcuPrsvN8zsiuBk-1/view" target="_blank" rel="noopener" data-i18n="about.cv">Ver currículo completo</a>
+      <br>
+      <a class="in-icon" href="https://www.linkedin.com/in/joaogspinheiro/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Portfólio -->
+  <section class="portfolio" id="portfolio">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="portfolio.title">Portfólio Audiovisual</h2>
+      <div class="player" id="player"></div>
+      <div class="grid" id="grid"></div>
+      <a class="channel" href="https://www.youtube.com/@joaogspinheiro" target="_blank" rel="noopener" data-i18n="portfolio.channel">Ver canal no YouTube →</a>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contact" id="contacto">
+    <div class="contact-img">
+      <img src="img/foto.jpg" alt="Retrato de João Pinheiro" loading="lazy">
+    </div>
+    <div class="contact-info">
+      <h2 data-i18n="contact.title">Contacto</h2>
+      <div class="c-item">
+        <div class="c-label"><svg><use href="#i-mail"/></svg> E-mail</div>
+        <a href="mailto:gs.joaopinheiro@gmail.com">gs.joaopinheiro@gmail.com</a>
+      </div>
+      <div class="c-item">
+        <div class="c-label"><svg><use href="#i-phone"/></svg> <span data-i18n="contact.phone">Telemóvel</span></div>
+        <a href="tel:+351930946332">+351 930 946 332</a>
+      </div>
+      <div class="c-li">
+        <svg><use href="#i-in"/></svg>
+        <a href="https://www.linkedin.com/in/joaogspinheiro" target="_blank" rel="noopener">https://www.linkedin.com/in/joaogspinheiro</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year">2026</span> <span data-i18n="footer">por João Gabriel Pinheiro.</span></footer>
+
+<script>
+  // ---------- Vídeos (YouTube) ----------
+  const videos = [
+    { id: "-u98lj9_QRk", title: "Xphera Brasil - Marketing", dur: "00:51" },
+    { id: "Ng6HIJAhYqc", title: "Atuacena - Making Of", dur: "01:17" },
+    { id: "J2ZkgLK7MPA", title: "Xphera Brasil", dur: "01:37" },
+    { id: "1Mdky9EOoIo", title: "Solidão e Intimidade", dur: "02:01" },
+    { id: "NuBSKpI91uw", title: "QG da Opinião" },
+    { id: "uxlYeeMQ5tg", title: "O Recomeço" },
+    { id: "R4Ss052dbZ0", title: "Experiências Imersivas: O Futuro das Histórias" },
+    { id: "gOfRHX09pPE", title: "Clube da Luta - Storyboard" }
+  ];
+
+  // ---------- Textos PT / EN ----------
+  const i18n = {
+    pt: {
+      "nav.cv": "Currículo", "nav.about": "Sobre mim", "nav.portfolio": "Portfólio", "nav.contact": "Contacto",
+      "hero.hello": "Olá, Sou",
+      "hero.roles": "Produtor Audiovisual / Publicitário / Content Designer",
+      "about.title": "Sobre Mim",
+      "about.text": "<strong>Profissional de comunicação e multimédia</strong> com experiência em diversos campos da área, desde a <strong>produção de conteúdo</strong> (audiovisual, fotográfico, design gráfico e sonoro) até a <strong>redação</strong>, com desenvolvimento de textos focados na <strong>experiência do usuário</strong>, <strong>optimização SEO</strong> e <strong>curadoria de chatbots</strong>.",
+      "about.cv": "Ver currículo completo",
+      "portfolio.title": "Portfólio Audiovisual",
+      "portfolio.channel": "Ver canal no YouTube →",
+      "portfolio.all": "Todos os vídeos", "portfolio.play": "Reproduzir vídeo",
+      "contact.title": "Contacto", "contact.phone": "Telemóvel",
+      "footer": "por João Gabriel Pinheiro.",
+      cv: "https://drive.google.com/file/d/1AVqi4m-Dnb2N1RbbcuPrsvN8zsiuBk-1/view"
+    },
+    en: {
+      "nav.cv": "Curriculum", "nav.about": "About me", "nav.portfolio": "Portfolio", "nav.contact": "Contact",
+      "hero.hello": "Hi, I am",
+      "hero.roles": "Multimedia Production / Marketing / Content Design",
+      "about.title": "About me",
+      "about.text": "<strong>Communication and multimedia professional</strong> with experience in various fields in the area, from <strong>content production</strong> (audiovisual, photographic, graphic and sound design) to <strong>redaction</strong>, writing texts focused on <strong>user experience</strong>, <strong>SEO optimization</strong> and <strong>chatbot development</strong>.",
+      "about.cv": "See full CV",
+      "portfolio.title": "Portfolio",
+      "portfolio.channel": "See YouTube channel →",
+      "portfolio.all": "All videos", "portfolio.play": "Play video",
+      "contact.title": "Contact", "contact.phone": "Cell phone",
+      "footer": "by João Gabriel Pinheiro.",
+      cv: "https://drive.google.com/file/d/1NEL7c5KvVn-Lm63fL16OLy5O4hnT_2BO/view"
+    }
+  };
+  let lang = "pt";
+
+  const thumb = (id, q) => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+  const player = document.getElementById("player");
+  const grid = document.getElementById("grid");
+
+  function showPoster(){
+    const v = videos[0];
+    player.innerHTML = `
+      <div class="poster" style="background-image:url('${thumb(v.id,"maxresdefault")}')" role="button" tabindex="0" aria-label="${i18n[lang]["portfolio.play"]}">
+        <h3>${i18n[lang]["portfolio.all"]}</h3>
+        <span class="play-btn"><svg><use href="#i-play"/></svg>${i18n[lang]["portfolio.play"]}</span>
+      </div>`;
+    const p = player.querySelector(".poster");
+    p.addEventListener("click", () => play(0));
+    p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(0); } });
+  }
+
+  function play(i){
+    const v = videos[i];
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    grid.querySelectorAll(".card").forEach((c, j) => c.classList.toggle("active", j === i));
+    if (window.innerWidth < 900) player.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  grid.innerHTML = videos.map((v, i) => `
+    <button class="card" type="button" data-i="${i}">
+      <div class="thumb">
+        <img src="${thumb(v.id,"mqdefault")}" alt="" loading="lazy">
+        ${v.dur ? `<span class="dur">${v.dur}</span>` : ""}
+      </div>
+      <span class="t">${v.title}</span>
+    </button>`).join("");
+  grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) play(+c.dataset.i); });
+
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = i18n[l][el.dataset.i18n]);
+    document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = i18n[l][el.dataset.i18nHtml]);
+    document.querySelectorAll(".cv-link").forEach(a => a.href = i18n[l].cv);
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+    if (player.querySelector(".poster")) showPoster();
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  // ---------- Menu e cabeçalho ----------
+  const header = document.getElementById("top");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const burger = document.querySelector(".burger"), menu = document.getElementById("menu");
+  burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  showPoster();
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "en") setLang("en");
+</script>
+</body>
+</html>
